@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM — Управление продажами</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-brand-panel">
+      <div class="auth-brand"><div class="brand-mark">C</div><span>CRM</span></div>
+      <div class="auth-hero">
+        <div class="auth-orb orb-one"></div>
+        <div class="auth-orb orb-two"></div>
+        <div class="auth-dashboard-preview">
+          <div class="preview-sidebar"><i></i><i></i><i></i><i></i></div>
+          <div class="preview-main">
+            <div class="preview-top"></div>
+            <div class="preview-stats"><b></b><b></b><b></b></div>
+            <div class="preview-chart">
+              <svg viewBox="0 0 300 110" preserveAspectRatio="none">
+                <path d="M0 95 C40 92,45 58,82 70 S130 82,156 48 S210 55,230 30 S270 38,300 12" fill="none" stroke="#7771ed" stroke-width="5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-brand-copy">
+        <h2>Управляйте продажами легко</h2>
+        <p>Клиенты, сделки и задачи в единой системе для эффективной работы команды.</p>
+      </div>
+    </div>
+    <div class="auth-form-panel">
+      <div class="auth-form-wrap">
+        <div class="auth-mobile-brand"><div class="brand-mark">C</div><span>CRM</span></div>
+        <div id="loginView">
+          <div class="auth-heading">
+            <span class="auth-kicker">ДОБРО ПОЖАЛОВАТЬ</span>
+            <h1>Войдите в систему</h1>
+            <p>Введите данные для доступа к вашему аккаунту</p>
+          </div>
+          <form class="auth-form" id="loginForm">
+            <label>Email
+              <div class="auth-input"><span>✉</span><input type="email" name="email" value="anna@crm.ru" placeholder="name@company.ru" autocomplete="email" required></div>
+            </label>
+            <label>Пароль
+              <div class="auth-input"><span>⌑</span><input type="password" name="password" value="" placeholder="Введите пароль" autocomplete="current-password" required><button type="button" class="password-toggle" aria-label="Показать пароль">◉</button></div>
+            </label>
+            <div class="auth-options">
+              <label class="remember"><input type="checkbox" checked><span></span>Запомнить меня</label>
+              <button type="button" class="text-button" id="forgotBtn">Забыли пароль?</button>
+            </div>
+            <button class="auth-submit" type="submit">Войти в систему</button>
+          </form>
+          <div class="demo-accounts">
+            <button type="button" data-demo-email="anna@crm.ru" data-demo-password="123456"><span>Администратор</span><small>anna@crm.ru</small></button>
+            <button type="button" data-demo-email="igor@crm.ru" data-demo-password="123456"><span>Менеджер</span><small>igor@crm.ru</small></button>
+            <button type="button" data-demo-email="max@crm.ru" data-demo-password="123456"><span>Наблюдатель</span><small>max@crm.ru</small></button>
+          </div>
+          <p class="auth-switch">Нет аккаунта? <button type="button" id="showRegister">Зарегистрироваться</button></p>
+        </div>
+
+        <div id="registerView" hidden>
+          <div class="auth-heading">
+            <span class="auth-kicker">НОВЫЙ АККАУНТ</span>
+            <h1>Создайте аккаунт</h1>
+            <p>Начните использовать CRM для своей команды</p>
+          </div>
+          <form class="auth-form" id="registerForm">
+            <label>Имя и фамилия
+              <div class="auth-input"><span>♙</span><input type="text" name="name" placeholder="Анна Кузнецова" required></div>
+            </label>
+            <label>Email
+              <div class="auth-input"><span>✉</span><input type="email" name="email" placeholder="name@company.ru" required></div>
+            </label>
+            <label>Пароль
+              <div class="auth-input"><span>⌑</span><input type="password" name="password" placeholder="Минимум 6 символов" minlength="6" required><button type="button" class="password-toggle" aria-label="Показать пароль">◉</button></div>
+            </label>
+            <label class="remember register-consent"><input type="checkbox" required><span></span>Я согласен с условиями использования</label>
+            <button class="auth-submit" type="submit">Создать аккаунт</button>
+          </form>
+          <p class="auth-switch">Уже есть аккаунт? <button type="button" id="showLogin">Войти</button></p>
+        </div>
+
+        <div id="resetView" hidden>
+          <button type="button" class="back-button" id="resetBack">← Назад ко входу</button>
+          <div class="auth-heading">
+            <span class="auth-kicker">ВОССТАНОВЛЕНИЕ</span>
+            <h1>Забыли пароль?</h1>
+            <p>Укажите email, и мы отправим ссылку для восстановления</p>
+          </div>
+          <form class="auth-form" id="resetForm">
+            <label>Email
+              <div class="auth-input"><span>✉</span><input type="email" name="email" placeholder="name@company.ru" required></div>
+            </label>
+            <button class="auth-submit" type="submit">Отправить ссылку</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidebar" id="sidebar" hidden>
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <span>CRM</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Главная</span></button>
+      <button class="nav-item" data-page="clients"><span class="nav-icon">♙</span><span>Клиенты</span></button>
+      <button class="nav-item" data-page="deals"><span class="nav-icon">▰</span><span>Сделки</span></button>
+      <button class="nav-item" data-page="tasks"><span class="nav-icon">✓</span><span>Задачи</span><b class="nav-badge" id="taskBadge">3</b></button>
+      <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span><span>Аналитика</span></button>
+      <button class="nav-item" data-page="admin"><span class="nav-icon">⚙</span><span>Администрирование</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+      <button class="nav-item" id="logoutBtn"><span class="nav-icon">↪</span><span>Выйти</span></button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainApp" hidden>
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuBtn" aria-label="Меню">☰</button>
+      <div class="global-search">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Поиск по системе" autocomplete="off" aria-label="Поиск по системе" aria-expanded="false">
+          <kbd>Ctrl K</kbd>
+        </div>
+        <div class="global-search-results" id="globalSearchResults" hidden></div>
+      </div>
+      <div class="top-actions">
+        <div class="top-popover-wrap">
+          <button class="icon-button" id="notificationBtn" aria-label="Уведомления">♧<b></b></button>
+          <div class="top-popover notifications" id="notificationsPopover" hidden>
+            <div class="popover-head"><strong>Уведомления</strong><button id="clearNotifications">Очистить</button></div>
+            <button class="notification-item" data-notification-page="deals"><span class="notification-dot purple"></span><div><strong>Новая сделка</strong><p>Внедрение CRM добавлено в работу</p><small>12 минут назад</small></div></button>
+            <button class="notification-item" data-notification-page="tasks"><span class="notification-dot green"></span><div><strong>Задача выполнена</strong><p>Елена завершила задачу</p><small>1 час назад</small></div></button>
+          </div>
+        </div>
+        <div class="top-popover-wrap">
+        <button class="profile" id="profileBtn">
+          <span class="avatar">АК</span>
+          <span class="profile-copy"><strong>Анна Кузнецова</strong><small>Администратор</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+          <div class="top-popover profile-menu" id="profilePopover" hidden>
+            <button id="themeToggle"><span id="themeIcon">☾</span><span>Тёмная тема</span></button>
+            <button data-profile-page="settings"><span>⚙</span><span>Настройки</span></button>
+            <button data-profile-page="logout"><span>↪</span><span>Выйти</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="content" id="content"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="app.js?v=20261223g"></script>
+</body>
+</html>
